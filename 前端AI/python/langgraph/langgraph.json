@@ -13,7 +13,10 @@
     "pii_custom": "langchain_python.agents.pii_agent:pii_custom_agent",
     "pii_custom_detector": "langchain_python.agents.pii_agent:pii_custom_detector_agent",
     "pii_output": "langchain_python.agents.pii_agent:pii_output_agent",
-    "pii_tool_result": "langchain_python.agents.pii_agent:pii_tool_result_agent"
+    "pii_tool_result": "langchain_python.agents.pii_agent:pii_tool_result_agent",
+    "deep_agent": "langchain_python.deep_agents.coding_agent:agent",
+    "deep_agent_with_human": "langchain_python.deep_agents.demo.hitl_agent_demo:agent",
+    "deep_agent_with_permission": "langchain_python.deep_agents.demo.permission_agent_demo:agent"
   },
   "env": ".env"
 }
