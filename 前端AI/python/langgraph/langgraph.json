@@ -24,7 +24,8 @@
     "deep_agent_with_compress3": "langchain_python.deep_agents.demo.compress_demo3:agent",
     "deep_agent_with_compress4": "langchain_python.deep_agents.demo.compress_demo4:agent",
     "deep_agent_with_compress5": "langchain_python.deep_agents.demo.compress_demo5:agent",
-    "deep_agent_with_subagent_main": "langchain_python.deep_agents.main_agent:agent"
+    "deep_agent_with_subagent_main": "langchain_python.deep_agents.main_agent:agent",
+    "deep_agent_with_handoff": "langchain_python.deep_agents.handoff:agent"
   },
   "env": ".env"
 }
