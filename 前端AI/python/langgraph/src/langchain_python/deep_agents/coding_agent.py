@@ -8,6 +8,8 @@ from langchain_python.core.config import anthropic_settings
 from pydantic import BaseModel, Field, model_validator
 from typing import Literal, Self
 
+from langchain_python.tools.transfer_to import make_transfer_to
+
 
 system_prompt = """# 角色
 
@@ -113,7 +115,7 @@ model = init_chat_model(
 
 agent = create_deep_agent(
     model=model,
-    tools=tools,
+    tools=[*tools, make_transfer_to("coding_agent")],
     system_prompt=system_prompt,
     backend=AliyunSandboxBackend(),
     response_format=ToolStrategy(
