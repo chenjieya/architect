@@ -17,7 +17,8 @@
     "deep_agent": "langchain_python.deep_agents.coding_agent:agent",
     "deep_agent_with_human": "langchain_python.deep_agents.demo.hitl_agent_demo:agent",
     "deep_agent_with_permission": "langchain_python.deep_agents.demo.permission_agent_demo:agent",
-    "deep_agent_with_router_backend": "langchain_python.deep_agents.demo.router_backend_demo:agent"
+    "deep_agent_with_router_backend": "langchain_python.deep_agents.demo.router_backend_demo:agent",
+    "deep_agent_with_mulitimodel": "langchain_python.deep_agents.demo.multimodel_demo:agent"
   },
   "env": ".env"
 }
