@@ -1,3 +1,5 @@
+import logging
+
 from langchain.agents import create_agent
 from langchain.agents.structured_output import ToolStrategy
 from langchain.chat_models import init_chat_model
@@ -6,6 +8,8 @@ from langchain_python.core.config import anthropic_settings
 from langchain_python.tools import web_search, fetch_url, get_current_time
 from langchain_python.tools.transfer_to import make_transfer_to
 from langchain_mcp_adapters.client import MultiServerMCPClient
+
+logger = logging.getLogger(__name__)
 
 model = init_chat_model(
     model=anthropic_settings.default_model,
@@ -41,17 +45,20 @@ system_prompt = """# 角色
 """
 
 async def create_subagent():
-      
-    client = MultiServerMCPClient(
-        connections={
-            "langchain_mcp": {
-                "transport": "streamable_http",
-                "url": "https://docs.langchain.com/mcp",
-            }
-        },
-        tool_name_prefix=True,
-    )
-    mcp_tools = await client.get_tools()
+    mcp_tools = []
+    try:
+        client = MultiServerMCPClient(
+            connections={
+                "langchain_mcp": {
+                    "transport": "streamable_http",
+                    "url": "https://docs.langchain.com/mcp",
+                }
+            },
+            tool_name_prefix=True,
+        )
+        mcp_tools = await client.get_tools()
+    except Exception as exc:
+        logger.warning("MCP 工具加载失败，文档子 Agent 暂以空工具集启动：%s", exc)
 
     agent = create_agent(
         model=model,
