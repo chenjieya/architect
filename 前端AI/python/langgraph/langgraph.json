@@ -26,7 +26,8 @@
     "deep_agent_with_compress5": "langchain_python.deep_agents.demo.compress_demo5:agent",
     "deep_agent_with_subagent_main": "langchain_python.deep_agents.main_agent:agent",
     "deep_agent_with_handoff": "langchain_python.deep_agents.handoff:agent",
-    "deep_agent_with_router": "langchain_python.deep_agents.router_demo.router:agent"
+    "deep_agent_with_router": "langchain_python.deep_agents.router_demo.router:agent",
+    "agent_eval": "ai_eval.agents:agent_factory"
   },
   "env": ".env"
 }
