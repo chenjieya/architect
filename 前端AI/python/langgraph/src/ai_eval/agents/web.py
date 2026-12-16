@@ -1,7 +1,7 @@
 from langchain.agents import create_agent
 from ai_eval.tools.time import get_current_time
 from ai_eval.tools.web import fetch_url, web_search
-from ai_eval.utils import create_model
+from ai_eval.utils import create_model, trace_wrapper
 
 
 system_prompt = """# 角色
@@ -35,3 +35,6 @@ def web_agent_factory():
         system_prompt=system_prompt
     )
     return agent
+
+
+web_agent_factory_with_trace = trace_wrapper(web_agent_factory)

@@ -1,4 +1,3 @@
-from .main import agent_factory
+from .main import agent_factory, agent_factory_with_trace
 
-
-__all__ = ["agent_factory"]
+__all__ = ["agent_factory", "agent_factory_with_trace"]

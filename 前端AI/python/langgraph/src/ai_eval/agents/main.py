@@ -2,7 +2,7 @@ from deepagents import create_deep_agent
 from deepagents.middleware.subagents import CompiledSubAgent
 from .web import web_agent_factory
 from ai_eval.tools import get_current_time, ask_user_question
-from ai_eval.utils import create_model
+from ai_eval.utils import create_model, trace_wrapper
 
 
 system_prompt = """# 角色
@@ -48,4 +48,6 @@ def agent_factory():
     )
 
     return agent
-    
+
+
+agent_factory_with_trace = trace_wrapper(agent_factory)
