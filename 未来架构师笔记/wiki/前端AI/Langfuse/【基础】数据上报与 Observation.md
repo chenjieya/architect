@@ -65,13 +65,13 @@ LANGSMITH_TRACING=false
 
 **需要手动标记的五种**：
 
-| 类型        | 图示                                                                                           | 含义                                               | 为什么要手动                                      |
-| ----------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------- |
-| `event`     | ![](https://picgo-1300696809.cos.ap-beijing.myqcloud.com/obsidian/1797388255218_event.svg)     | 记录 Trace 中某个时间点发生的离散事件              | 不会自动上报，需通过 SDK 单独记录                 |
-| `span`      | ![](https://picgo-1300696809.cos.ap-beijing.myqcloud.com/obsidian/1797388255218_span.svg)      | 一段通用的、有开始和结束时间的工作                 | 不会自动上报，手动上报时自行标记为 `span`         |
-| `evaluator` | ![](https://picgo-1300696809.cos.ap-beijing.myqcloud.com/obsidian/1797388255219_evaluator.svg) | 评估大模型输出的相关性、正确性或有用性             | LangChain 评估链通常仍上报为 `chain`，需手动标记  |
-| `embedding` | ![](https://picgo-1300696809.cos.ap-beijing.myqcloud.com/obsidian/1797388255219_embedding.svg) | 调用模型生成向量，可记录模型、Token 用量和费用     | LangChain Embeddings 也需要手动标记为 `embedding` |
-| `guardrail` | ![](https://picgo-1300696809.cos.ap-beijing.myqcloud.com/obsidian/1797388255219_guardrail.svg) | 检查并拦截恶意内容、越狱攻击或不符合规则的输入输出 | 不会自动上报，需通过 SDK 手动标记                 |
+| 类型          | 图示                                                                                             | 含义                         | 为什么要手动                                    |
+| ----------- | ---------------------------------------------------------------------------------------------- | -------------------------- | ----------------------------------------- |
+| `event`     | ![](https://picgo-1300696809.cos.ap-beijing.myqcloud.com/obsidian/1797388255218_event.svg)     | 记录 Trace 中某个时间点发生的离散事件     | 不会自动上报，需通过 SDK 单独记录                       |
+| `span`      | ![](https://picgo-1300696809.cos.ap-beijing.myqcloud.com/obsidian/1797388255218_span.svg)      | 一段通用的、有开始和结束时间的工作          | 不会自动上报，手动上报时自行标记为 `span`                  |
+| `evaluator` | ![](https://picgo-1300696809.cos.ap-beijing.myqcloud.com/obsidian/1797388255219_evaluator.svg) | 评估大模型输出的相关性、正确性或有用性        | LangChain 评估链通常仍上报为 `chain`，需手动标记         |
+| `embedding` | ![](https://picgo-1300696809.cos.ap-beijing.myqcloud.com/obsidian/1797388255219_embedding.svg) | 调用模型生成向量，可记录模型、Token 用量和费用 | LangChain Embeddings 也需要手动标记为 `embedding` |
+| `guardrail` | ![](https://picgo-1300696809.cos.ap-beijing.myqcloud.com/obsidian/1797388255219_guardrail.svg) | 检查并拦截恶意内容、越狱攻击或不符合规则的输入输出  | 不会自动上报，需通过 SDK 手动标记                       |
 
 判断某个步骤该用哪种 type，看它在流程里「干什么」即可：做决策是 `agent`，串步骤是 `chain`，调模型是 `generation`，调工具是 `tool`，查知识库是 `retriever`，做质检是 `evaluator`，做向量化是 `embedding`，做安全拦截是 `guardrail`。
 
