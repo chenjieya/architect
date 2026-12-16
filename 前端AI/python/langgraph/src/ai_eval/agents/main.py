@@ -1,5 +1,7 @@
 from deepagents import create_deep_agent
 from deepagents.middleware.subagents import CompiledSubAgent
+
+from ai_eval.middlewares import create_prompt_link_middleware
 from .web import web_agent_factory
 from ai_eval.tools import get_current_time, ask_user_question
 from ai_eval.utils import create_model, trace_wrapper, get_prompt
@@ -7,7 +9,7 @@ from ai_eval.utils import create_model, trace_wrapper, get_prompt
 
 async def agent_factory():
     # 子agent
-    web_agent = web_agent_factory()
+    web_agent = await web_agent_factory()
     
     # 主agent的信息=>通过langfuse配置的
     prompt = await get_prompt("main_agent")
@@ -27,7 +29,8 @@ async def agent_factory():
         model,
         tools=[get_current_time, ask_user_question],
         system_prompt=prompt.compile(),
-        subagents=[]
+        subagents=[web_sub_agent],
+        middleware=[create_prompt_link_middleware(prompt)]
     )
 
     return agent
