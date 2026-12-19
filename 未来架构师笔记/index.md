@@ -437,7 +437,7 @@ updated: 2026-11-28
 **DeepAgent（子目录）**
 
 - [[【导言】DeepAgent 生态与学习地图]]：梳理 LangGraph/LangChain/DeepAgent/Agent Server/LangSmith 五层分工、技术选型与本系列知识地图。
-- [[【基础】Agent 创建与结构化输出]]：`create_agent` 参数表、结构化输出场景、ProviderStrategy 与 ToolStrategy 的选型。
+- [[【基础】Agent 创建与结构化输出]]：`create_agent` 参数表、结构化输出场景、三条实现路线、ToolStrategy 内部五步机制与 Provider/Tool 策略选型。
 - [[【基础】中间件机制与预置中间件]]：节点钩子与包裹钩子的洋葱模型，以及 19 个预置中间件分类清单。
 - [[【中间件】PII 个人信息脱敏]]：内置检查类型、四种处理策略、三个拦截位置与自定义 detector。
 - [[【中间件】HITL 人工审批]]：`interrupt_on` 三种配置、动态说明与触发条件，四种恢复决定。
