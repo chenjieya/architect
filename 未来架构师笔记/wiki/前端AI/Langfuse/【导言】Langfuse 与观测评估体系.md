@@ -11,7 +11,7 @@ refs:
     - path: raw/langfuse/21. 课程总结.md
       sha256: d6cfa5d754fa839d4a17de9bb8c394d739cc6f4b0c9c9476a0671e0bc6a5b2a4
 updated_by: ai
-updated: 2026-12-16
+updated: 2026-12-19
 ---
 
 把 Agent 做上线只是第一步。真正决定成败的是两个字：**看得见**——出了问题能及时发现，改完之后能确认变好。这正是 [[【概念】驾驭工程]] 里「可观测」那一块要落地的事情。

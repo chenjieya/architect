@@ -9,7 +9,7 @@ refs:
     - path: raw/langfuse/17. 线上实验入口.md
       sha256: fc220569a12d192031f03e23d7156f3f23d9c0c39dc61d0db1d5f394e6d4e874
 updated_by: ai
-updated: 2026-12-16
+updated: 2026-12-19
 ---
 
 前面几种实验都是从代码里启动的。如果想让不懂代码的人也能在 Langfuse 界面上点一下就发起一次 Agent 实验，就需要打通 UI 到 Agent Server 的链路。
