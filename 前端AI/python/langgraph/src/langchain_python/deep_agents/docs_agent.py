@@ -45,24 +45,24 @@ system_prompt = """# 角色
 """
 
 async def create_subagent():
-    mcp_tools = []
-    try:
-        client = MultiServerMCPClient(
-            connections={
-                "langchain_mcp": {
-                    "transport": "streamable_http",
-                    "url": "https://docs.langchain.com/mcp",
-                }
-            },
-            tool_name_prefix=True,
-        )
-        mcp_tools = await client.get_tools()
-    except Exception as exc:
-        logger.warning("MCP 工具加载失败，文档子 Agent 暂以空工具集启动：%s", exc)
+   # mcp_tools = []
+   # try:
+   #     client = MultiServerMCPClient(
+   #         connections={
+   #             "langchain_mcp": {
+   #                 "transport": "streamable_http",
+   #                 "url": "https://docs.langchain.com/mcp",
+   #             }
+   #         },
+   #         tool_name_prefix=True,
+   #     )
+   #     mcp_tools = await client.get_tools()
+   # except Exception as exc:
+   #     logger.warning("MCP 工具加载失败，文档子 Agent 暂以空工具集启动：%s", exc)
 
     agent = create_agent(
         model=model,
-        tools=[get_current_time, *mcp_tools],
+        tools=[get_current_time],
         system_prompt=system_prompt
     )
 
