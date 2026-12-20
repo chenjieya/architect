@@ -11,7 +11,8 @@ def create_model(**kwargs):
     }
 
     config.update(kwargs)
-
+    
+    print(f"[jie.chen] {config}")
     model = init_chat_model(**config)
 
     return model
