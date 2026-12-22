@@ -1,0 +1,12 @@
+from .base_settings import BaseSettingsWithEnv
+
+
+class BenchmarkSettings(BaseSettingsWithEnv):
+    agent_server: str = ""
+    user_id: str = ""
+    graph_id: str = ""
+
+    model_config = {"env_prefix": "BENCHMARK_"}
+
+
+benchmark_settings = BenchmarkSettings()
