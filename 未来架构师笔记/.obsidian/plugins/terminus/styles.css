@@ -1173,6 +1173,120 @@
   background-color: var(--background-modifier-border);
 }
 
+/* Terminus's own menus (see views/TerminusMenu.ts): the same surface as
+   the colour picker above, with rows like the sidebar's. Placed through
+   two custom properties set when it opens. */
+.terminus-menu {
+  position: fixed;
+  left: var(--terminus-menu-x, 0);
+  top: var(--terminus-menu-y, 0);
+  z-index: var(--layer-menu, 65);
+  min-width: 200px;
+  max-width: min(320px, calc(100vw - 16px));
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+  padding: 4px;
+  background-color: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-s);
+  font-size: var(--font-ui-small);
+  outline: none;
+}
+
+.terminus-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  padding: 4px 8px;
+  border-radius: var(--radius-s);
+  color: var(--text-normal);
+  cursor: pointer;
+  outline: none;
+}
+
+.terminus-menu-item.is-active {
+  background-color: var(--background-modifier-hover);
+}
+
+.terminus-menu-item.is-disabled {
+  color: var(--text-faint);
+  cursor: default;
+}
+
+.terminus-menu-item.is-warning {
+  color: var(--text-error);
+}
+
+/* Takes a group's colour for "Move to <group>", as its folder does in the
+   sidebar. */
+.terminus-menu-icon {
+  display: inline-flex;
+  flex: none;
+  align-self: flex-start;
+  width: 16px;
+  /* Centred on the title's first line when a description follows. */
+  margin-top: 2px;
+  color: var(--terminus-menu-icon-color, var(--icon-color));
+}
+
+.terminus-menu-item.is-disabled .terminus-menu-icon {
+  color: var(--text-faint);
+}
+
+.terminus-menu-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.terminus-menu-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.terminus-menu-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.terminus-menu-description {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+
+.terminus-menu-check {
+  display: inline-flex;
+  flex: none;
+  color: var(--interactive-accent);
+}
+
+.terminus-menu-check svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Names what the items below act on ("From Terminus 1"), or why there
+   are none. */
+.terminus-menu-label {
+  padding: 6px 8px 2px;
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-semibold);
+  color: var(--text-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.terminus-menu-separator {
+  height: 1px;
+  margin: 4px 6px;
+  background-color: var(--background-modifier-border);
+}
+
 /* Colored terminal identity on the native tab -- applied via
    terminal/tabHeaderColor.ts, which appends a real .terminus-tab-color-bar
    div (not a ::before/::after: .workspace-tab-header already uses both of
@@ -1342,6 +1456,89 @@
    the signal without the pulse. */
 @media (prefers-reduced-motion: reduce) {
   .terminus-activity-dot { animation: none; }
+}
+
+/* The offer to add a note just handed to Claude to the terminal's Terminus
+   group: same corner and surface as the activity chip, so it reads as a
+   control laid on the terminal. Above the chip when both are up. It never
+   takes focus (see NoteOfferChip). */
+.terminus-note-offer {
+  position: absolute;
+  right: var(--size-4-3);
+  bottom: var(--size-4-2);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: var(--size-2-3);
+  max-width: calc(100% - var(--size-4-6));
+  min-width: 0;
+  padding: var(--size-2-2) var(--size-2-2) var(--size-2-2) var(--size-4-2);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background-color: var(--background-secondary);
+  box-shadow: var(--shadow-s);
+  font-size: var(--font-ui-smaller);
+  user-select: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity 150ms ease, transform 150ms ease, visibility 150ms;
+}
+
+.terminus-note-offer.is-shown {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.terminus-activity.is-active ~ .terminus-note-offer {
+  bottom: calc(var(--size-4-2) + 34px);
+}
+
+.terminus-note-offer-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--terminus-offer-color, var(--interactive-accent));
+}
+
+.terminus-note-offer-text {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-normal);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.terminus-note-offer-add {
+  flex: none;
+  height: auto;
+  padding: 2px var(--size-4-2);
+  font-size: var(--font-ui-smaller);
+}
+
+.terminus-note-offer-close {
+  flex: none;
+  padding: 2px;
+}
+
+.terminus-note-offer.is-done {
+  padding-inline-end: var(--size-4-2);
+}
+
+.terminus-note-offer-check {
+  display: flex;
+  color: var(--color-green);
+}
+
+.terminus-note-offer-check svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminus-note-offer { transition: none; }
 }
 
 /* Tooltip shown while hovering a linkified path/URL in terminal output.
@@ -1676,9 +1873,11 @@
   box-shadow: 0 2px 8px rgba(var(--color-orange-rgb, 232, 135, 30), 0.12);
 }
 
-/* The card's border marks the showing group, so its row needn't. */
+/* The card's border marks the showing group, so its row needn't. The
+   card's own surface rather than transparent: the row is pinned over the
+   card's rows as they scroll (below). */
 .terminus-sidebar-group-card .terminus-sidebar-group-row.is-active:not(:hover) {
-  background-color: transparent;
+  background-color: var(--background-primary);
 }
 
 /* The card's body: the terminals, on the theme's alternate surface below a
@@ -1731,6 +1930,42 @@
 
 .terminus-sidebar-group-row {
   padding-left: 2px;
+}
+
+/* A group's row stays at the top of the pane while its card scrolls under
+   it, as the Agent inbox's card tops do; it lets go when the card ends. The
+   card's own background, so rows passing under don't show through. */
+.terminus-sidebar-group-card > .terminus-sidebar-group-row {
+  position: sticky;
+  top: var(--terminus-stick-top, 0);
+  z-index: 2;
+  background-color: var(--background-primary);
+}
+
+/* Hover's colour is see-through, so it's laid over the card's surface. */
+.terminus-sidebar-group-card > .terminus-sidebar-group-row:hover {
+  background-color: var(--background-primary);
+  background-image: linear-gradient(
+    var(--nav-item-background-hover, var(--background-modifier-hover)),
+    var(--nav-item-background-hover, var(--background-modifier-hover))
+  );
+}
+
+.terminus-sidebar-group-card > .terminus-sidebar-group-row.is-active:hover {
+  background-image: linear-gradient(
+    var(--nav-item-background-active, var(--background-modifier-active-hover)),
+    var(--nav-item-background-active, var(--background-modifier-active-hover))
+  );
+}
+
+/* Pinned: a rule under it, and the card's padding either side covered so
+   rows passing under don't peek out at the edges. */
+.terminus-sidebar-group-card > .terminus-sidebar-group-row.is-stuck {
+  border-radius: 0;
+  box-shadow:
+    0 1px 0 var(--background-modifier-border),
+    -4px 0 0 var(--background-primary),
+    4px 0 0 var(--background-primary);
 }
 
 .terminus-sidebar-group-row.is-ungrouped {
@@ -1856,6 +2091,22 @@
   display: flex;
 }
 
+/* A row's buttons stay while one of them has its menu open (see
+   TerminusMenu's opener), so the pressed ⋯ stays beside its menu after
+   the pointer moves into the menu. */
+.terminus-sidebar-row-actions:has(.is-menu-open) {
+  display: flex;
+}
+
+.terminus-sidebar-terminal:has(.is-menu-open) .terminus-sidebar-shell-tag {
+  display: none;
+}
+
+.clickable-icon.is-menu-open {
+  color: var(--icon-color-hover);
+  background-color: var(--background-modifier-hover);
+}
+
 /* A group's summary stays: it's what says the group needs you. */
 .terminus-sidebar-terminal:hover .terminus-sidebar-shell-tag,
 .terminus-sidebar-terminal:focus-within .terminus-sidebar-shell-tag {
@@ -1895,27 +2146,6 @@
   color: var(--text-normal);
   text-decoration: underline;
   text-underline-offset: 2px;
-}
-
-.terminus-sidebar-note-status {
-  padding: 0 6px;
-  border-radius: 999px;
-  font-size: 10px;
-  line-height: 16px;
-  color: var(--text-muted);
-  background-color: var(--background-modifier-hover);
-}
-
-.terminus-sidebar-note-status.is-active {
-  color: var(--tm-working);
-}
-
-.terminus-sidebar-note-status.is-review {
-  color: var(--tm-attention);
-}
-
-.terminus-sidebar-note-status.is-done {
-  color: var(--tm-ok);
 }
 
 /* Terminals sit indented under their group, their colour stroke under the
@@ -2054,11 +2284,15 @@
 }
 
 /* Messages queued for a session, above its "Tell this session…" box. */
+/* A queue on an agent's card: queued comments (sent together) and queued
+   messages (one per turn) share this look, and differ only in what their
+   header says about how they're sent. Rows are numbered in the order
+   they'll go; the number becomes a grip on hover. A row's buttons show on
+   hover or keyboard focus, and always where there's no hover. */
 .terminus-inbox-queue {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 6px;
+  padding: 6px 6px 4px;
   border: 1px solid var(--background-modifier-border);
   border-radius: var(--radius-m);
   background-color: var(--background-primary);
@@ -2068,10 +2302,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  padding: 0 2px 2px;
-  color: var(--text-muted);
+  gap: 4px 8px;
+  min-height: 24px;
+  padding: 0 2px 4px 4px;
   font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
 }
 
 .terminus-inbox-queue-title {
@@ -2079,20 +2314,50 @@
   align-items: center;
   gap: 6px;
   font-weight: var(--font-semibold);
+  color: var(--text-normal);
+}
+
+.terminus-inbox-queue-title .terminus-meta-icon {
+  color: var(--text-muted);
+}
+
+.terminus-inbox-queue-count {
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 8px;
+  background-color: var(--background-modifier-hover);
+  color: var(--text-muted);
+  font-weight: var(--font-normal);
+  font-variant-numeric: tabular-nums;
+  line-height: 16px;
+  text-align: center;
+}
+
+.terminus-inbox-queue-how {
+  color: var(--text-faint);
+}
+
+.terminus-inbox-queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
 }
 
 .terminus-inbox-queue-item {
   position: relative;
-  display: flex;
-  align-items: center;
-  gap: 4px;
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: start;
+  column-gap: 6px;
   min-width: 0;
-  padding: 2px 2px 2px 0;
+  padding: 4px 4px 4px 2px;
   border-radius: var(--radius-s);
   font-size: var(--font-ui-small);
+  color: var(--text-normal);
 }
 
-.terminus-inbox-queue-item:hover {
+.terminus-inbox-queue-item:hover,
+.terminus-inbox-queue-item:focus-within {
   background-color: var(--background-modifier-hover);
 }
 
@@ -2107,30 +2372,138 @@
   left: 0;
   right: 0;
   height: 2px;
+  border-radius: 1px;
   background-color: var(--interactive-accent);
 }
 
 .terminus-inbox-queue-item.is-drop-before::before {
-  top: -2px;
+  top: -1px;
 }
 
 .terminus-inbox-queue-item.is-drop-after::after {
-  bottom: -2px;
+  bottom: -1px;
 }
 
-.terminus-inbox-queue-grip {
+/* Its number, or the grip to drag it by while the row is hovered. */
+.terminus-inbox-queue-handle {
+  position: relative;
   display: flex;
-  flex: 0 0 auto;
-  color: var(--text-faint);
+  align-items: center;
+  justify-content: center;
+  height: 20px;
   cursor: grab;
 }
 
-.terminus-inbox-queue-text {
-  flex: 1 1 auto;
+.terminus-inbox-queue-index {
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+  font-variant-numeric: tabular-nums;
+}
+
+.terminus-inbox-queue-grip {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  opacity: 0;
+}
+
+.terminus-inbox-queue-grip svg {
+  width: 14px;
+  height: 14px;
+}
+
+.terminus-inbox-queue-item[draggable="true"]:hover .terminus-inbox-queue-index {
+  opacity: 0;
+}
+
+.terminus-inbox-queue-item[draggable="true"]:hover .terminus-inbox-queue-grip {
+  opacity: 1;
+}
+
+.terminus-inbox-queue-item.is-editing .terminus-inbox-queue-handle {
+  cursor: default;
+}
+
+.terminus-inbox-queue-body {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 20px;
+  gap: 1px;
+}
+
+.terminus-inbox-queue-text {
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  line-height: 20px;
+}
+
+/* Floated over the row's right edge, so hidden buttons take no width from
+   the text. */
+.terminus-inbox-queue-actions {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  height: 26px;
+  padding: 2px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background-color: var(--background-primary);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease-out;
+}
+
+.terminus-inbox-queue-item:hover .terminus-inbox-queue-actions,
+.terminus-inbox-queue-item:focus-within .terminus-inbox-queue-actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (hover: none) {
+  .terminus-inbox-queue-actions {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.terminus-inbox-queue-item.is-editing .terminus-inbox-queue-actions {
+  display: none;
+}
+
+.terminus-inbox-queue-actions .terminus-icon-button {
+  width: 22px;
+  height: 20px;
+  padding: 0;
+  border-radius: var(--radius-s);
+  color: var(--text-normal);
+}
+
+.terminus-inbox-queue-actions .terminus-icon-button svg {
+  width: 14px;
+  height: 14px;
+}
+
+.terminus-inbox-queue-actions .terminus-icon-button:hover {
+  background-color: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+/* Remove reads as a warning on hover. */
+.terminus-inbox-queue-actions .terminus-icon-button[aria-label^="Remove"]:hover {
+  color: var(--text-error);
 }
 
 .terminus-inbox-queue-steer {
@@ -2138,11 +2511,49 @@
   flex: 0 0 auto;
   align-items: center;
   gap: 3px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-s);
+}
+
+.terminus-inbox-queue-actions .terminus-inbox-queue-steer:hover:not(:disabled) {
+  background-color: var(--background-modifier-hover);
 }
 
 .terminus-inbox-queue-editor {
   flex: 1 1 auto;
   min-width: 0;
+}
+
+/* The foot of the comments queue: the one button that sends them all,
+   or why it has to wait. */
+.terminus-inbox-queue-foot {
+  display: flex;
+  align-items: center;
+  padding: 6px 2px 2px;
+  margin-top: 4px;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.terminus-inbox-view button.terminus-inbox-queue-send {
+  flex: 1;
+  justify-content: center;
+  height: var(--tm-button-height);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-medium);
+}
+
+.terminus-inbox-queue-waiting {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--tm-button-height);
+  padding: 0 4px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
 }
 
 /* Tasks sent from a session to new terminals, on its card. */
@@ -2421,7 +2832,6 @@
 }
 
 .terminus-inbox-view .terminus-inbox-next,
-.terminus-inbox-view .terminus-inbox-feedback-row button,
 .terminus-inbox-view .terminus-inbox-banner button {
   display: inline-flex;
   align-items: center;
@@ -2438,7 +2848,6 @@
 }
 
 .terminus-inbox-view .terminus-inbox-next:hover:not(:disabled),
-.terminus-inbox-view .terminus-inbox-feedback-row button:hover,
 .terminus-inbox-view .terminus-inbox-banner button:hover {
   background-color: var(--interactive-hover);
 }
@@ -3397,55 +3806,9 @@
 }
 
 .terminus-inbox-feedback {
-  padding: 8px 12px 10px 16px;
+  /* Lines up with the messages queue and the Tell box below it. */
+  padding: 8px 10px 10px;
   border-top: 1px solid var(--background-modifier-border);
-}
-
-.terminus-inbox-feedback-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 500;
-  color: var(--text-normal);
-}
-
-.terminus-inbox-feedback-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--tm-gap);
-  margin-top: 8px;
-}
-
-.terminus-inbox-feedback-list {
-  margin-top: 6px;
-}
-
-.terminus-inbox-feedback-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 2px 0;
-  font-size: var(--font-ui-smaller);
-  color: var(--text-muted);
-}
-
-.terminus-inbox-feedback-place {
-  flex: none;
-  max-width: 45%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-family: var(--font-monospace);
-  color: var(--text-faint);
-}
-
-.terminus-inbox-feedback-text {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .terminus-inbox-card-foot {
@@ -3921,6 +4284,1935 @@ body:not(.is-phone) .workspace-split.mod-root .workspace-split:has(.workspace-ta
   margin-left: auto;
   color: var(--text-faint);
   font-size: var(--font-ui-smaller);
+}
+
+/* A notification shown inside Obsidian (see notify/Notifier.ts): clicking
+   it opens the terminal it's about. */
+.terminus-notice {
+  cursor: pointer;
+}
+
+.terminus-notice-title {
+  font-weight: 600;
+}
+
+.terminus-notice-body {
+  margin-top: 2px;
+  color: var(--text-muted);
+}
+
+/* The agent browser's "What's new" animation (modals/WhatsNewBrowserModal.ts) */
+.terminus-whats-new-demo {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  margin: 4px auto 14px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+}
+
+/* The agent browser (see browser/AgentBrowserView.ts): a strip saying which
+   agent is driving it, then the page, filling the rest of the view. While the
+   agent acts, a thin edge in its group's colour frames the page, and its own
+   cursor moves to where it acts. */
+.workspace-leaf-content[data-type="terminus-agent-browser"] .view-content.terminus-agent-browser {
+  /* The agent's group colour, or Obsidian's accent colour when it has none. */
+  --terminus-agent-accent: var(--terminus-agent-color, var(--interactive-accent));
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.terminus-agent-browser-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  padding: var(--size-4-1) var(--size-4-2);
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  font-size: var(--font-ui-smaller);
+  flex: none;
+}
+
+.terminus-agent-browser-icon {
+  display: flex;
+  color: var(--terminus-agent-accent);
+}
+
+.terminus-agent-browser-owner {
+  color: var(--text-normal);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.terminus-agent-browser-url {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-muted);
+  font-family: var(--font-monospace);
+}
+
+.terminus-agent-browser-notice {
+  padding: var(--size-4-1) var(--size-4-2);
+  background: var(--background-modifier-error);
+  color: var(--text-on-accent);
+  font-size: var(--font-ui-smaller);
+  flex: none;
+}
+
+.terminus-agent-browser-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.terminus-agent-browser-stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.terminus-agent-browser-bar .clickable-icon {
+  position: relative;
+  flex: none;
+}
+
+.terminus-agent-browser-bar .clickable-icon.is-active {
+  color: var(--terminus-agent-accent);
+  background: var(--background-modifier-hover);
+}
+
+/* The notes button's count, and a dot when an agent has answered. */
+.terminus-agent-browser-notes[data-count]:not([data-count=""])::after {
+  content: attr(data-count);
+  position: absolute;
+  top: -2px;
+  right: -4px;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  border-radius: 7px;
+  background: var(--background-modifier-border);
+  color: var(--text-normal);
+  font-size: 9px;
+  line-height: 14px;
+  text-align: center;
+}
+
+.terminus-agent-browser-notes.has-answers::after {
+  background: var(--terminus-agent-accent);
+  color: var(--text-on-accent);
+}
+
+/* With live reload off, a dot on Reload says the page's files changed. */
+.terminus-agent-browser-reload.is-stale::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--terminus-agent-accent);
+}
+
+.terminus-browser-muted {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+/* The companion belongs to an agent: none in a browser only the user has,
+   except while a Claude session is editing the page it shows, and none at
+   all once the user hides it from the toolbar. */
+.terminus-agent-browser:not(.has-agent):not(.is-agent-editing) .terminus-agent-cursor,
+.terminus-agent-browser.hides-companion .terminus-agent-cursor {
+  display: none;
+}
+
+/* Review mode (browser/ReviewLayer.ts). Review is the user's tool, so one
+   accent carries it: Obsidian's own, never the agent's group colour (a red
+   group would make every new comment look like an error). The agent's
+   colour stays on what is the agent's: the strip, its cursor, its replies. Green means "an agent answered, your
+   turn"; orange means "a kept element changed". Nothing else is coloured.
+   The layer over the page takes no pointer events, so the page stays
+   usable; only pins and the composer do. */
+.terminus-agent-browser {
+  --terminus-review-accent: var(--interactive-accent);
+}
+
+.terminus-review-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* While picking: catches the pointer over the page (ReviewLayer's
+   bindPickSurface), so a click picks rather than reaches the page. */
+.terminus-review-pick-surface {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  cursor: crosshair;
+}
+
+.terminus-review-color-probe {
+  color: var(--terminus-review-accent);
+  display: none;
+}
+
+.terminus-review-outline {
+  position: absolute;
+  border: 2px solid var(--terminus-review-accent);
+  border-radius: var(--radius-s);
+  background: color-mix(in srgb, var(--terminus-review-accent) 10%, transparent);
+  transition: left 120ms ease-out, top 120ms ease-out, width 120ms ease-out, height 120ms ease-out;
+}
+
+/* The toolbar's Review toggle: labelled, because it changes what a click on
+   the page does. Filled with the accent while picking. */
+.terminus-agent-browser-bar .terminus-review-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-4-1);
+  flex: none;
+  height: 24px;
+  padding: 0 var(--size-4-2);
+  border-radius: var(--radius-s);
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-medium);
+  box-shadow: none;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--background-modifier-border);
+}
+
+.terminus-agent-browser-bar .terminus-review-toggle:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.terminus-agent-browser-bar .terminus-review-toggle.is-active {
+  background: var(--terminus-review-accent);
+  border-color: var(--terminus-review-accent);
+  color: var(--text-on-accent);
+}
+
+/* Every icon beside text in review mode (reviewIcon in ReviewLayer.ts): a
+   flex box with the SVG as a block, so it centres on the label instead of
+   sitting on its baseline. 14px by default; smaller where noted. */
+.terminus-review-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  line-height: 0;
+}
+
+.terminus-review-icon svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+/* While picking: a bar between the toolbar and the page, never over it. */
+.terminus-review-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  flex: none;
+  padding: var(--size-4-1) var(--size-4-2);
+  background: color-mix(in srgb, var(--terminus-review-accent) 12%, var(--background-primary));
+  border-bottom: 1px solid color-mix(in srgb, var(--terminus-review-accent) 35%, transparent);
+  font-size: var(--font-ui-smaller);
+  color: var(--text-normal);
+}
+
+.terminus-review-bar-icon {
+  color: var(--terminus-review-accent);
+}
+
+.terminus-review-bar-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.terminus-review-bar .terminus-review-bar-done {
+  height: 22px;
+  padding: 0 var(--size-4-3);
+  font-size: var(--font-ui-smaller);
+}
+
+/* Pins: a number in a tag whose point sits on the element's corner. */
+.terminus-review-layer .terminus-review-pin {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  pointer-events: auto;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 11px 11px 11px 3px;
+  border: 2px solid var(--background-primary);
+  background: var(--terminus-review-accent);
+  color: var(--text-on-accent);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transition: left 120ms ease-out, top 120ms ease-out, transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.terminus-review-layer .terminus-review-pin:hover,
+.terminus-review-layer .terminus-review-pin.is-focused {
+  transform: scale(1.15);
+}
+
+.terminus-review-layer .terminus-review-pin:focus-visible {
+  outline: 2px solid var(--terminus-review-accent);
+  outline-offset: 2px;
+}
+
+/* Where the pin will land, while its comment is being written. */
+.terminus-review-layer .terminus-review-pin.is-ghost {
+  width: 22px;
+  min-width: 22px;
+  padding: 0;
+  justify-content: center;
+  pointer-events: none;
+  cursor: default;
+  animation: terminus-review-drop 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.terminus-review-pin.is-ghost::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-on-accent);
+}
+
+@keyframes terminus-review-drop {
+  from { transform: translateY(-6px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+.terminus-review-layer .terminus-review-pin[data-status="sent"] {
+  background: var(--background-secondary);
+  color: var(--text-normal);
+  border-color: var(--background-modifier-border);
+}
+
+/* An answer is waiting: green, with a short pulse to draw the eye, then still. */
+.terminus-review-layer .terminus-review-pin[data-status="fixed"],
+.terminus-review-layer .terminus-review-pin[data-status="answered"] {
+  background: var(--color-green);
+  animation: terminus-review-pulse 1.6s ease-out 3;
+}
+
+@keyframes terminus-review-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-green) 55%, transparent); }
+  100% { box-shadow: 0 0 0 10px transparent; }
+}
+
+.terminus-review-layer .terminus-review-pin[data-status="resolved"] {
+  opacity: 0.5;
+  background: var(--text-faint);
+}
+
+/* A Keep: a lock in a quiet colour, protected rather than to do. */
+.terminus-review-layer .terminus-review-pin[data-intent="keep"] {
+  background: var(--background-primary);
+  color: var(--text-muted);
+  border-color: var(--background-modifier-border);
+  animation: none;
+  opacity: 1;
+}
+
+.terminus-review-layer .terminus-review-pin[data-intent="keep"].has-drift {
+  background: var(--color-orange);
+  color: var(--text-on-accent);
+  border-color: var(--background-primary);
+}
+
+.terminus-review-pin-icon svg {
+  width: 11px;
+  height: 11px;
+}
+
+/* The same box on text selected in a note (review/noteReview.ts): fixed in
+   the window rather than over a browser page. */
+.terminus-review-composer.terminus-note-review {
+  --terminus-review-accent: var(--interactive-accent);
+  position: fixed;
+  z-index: var(--layer-popover);
+}
+
+.terminus-note-review-quote {
+  padding: var(--size-4-1) var(--size-4-2);
+  border-radius: var(--radius-s);
+  background: var(--background-secondary);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.terminus-note-review-to {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  font-size: var(--font-ui-smaller);
+}
+
+.terminus-note-review-to-label {
+  color: var(--text-muted);
+  font-weight: var(--font-medium);
+}
+
+.terminus-note-review-to .dropdown {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Text marked Keep in a note (review/keepMarks.ts): a faint wash and a
+   dotted underline, quiet enough to read through, and a lock before it. */
+.terminus-keep-mark {
+  background: color-mix(in srgb, var(--interactive-accent) 9%, transparent);
+  text-decoration: underline dotted color-mix(in srgb, var(--interactive-accent) 55%, transparent);
+  text-underline-offset: 3px;
+  border-radius: 2px;
+}
+
+.terminus-keep-lock {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: -1px;
+  margin-right: 3px;
+  padding: 1px;
+  border-radius: 3px;
+  color: color-mix(in srgb, var(--interactive-accent) 75%, var(--text-muted));
+  cursor: pointer;
+}
+
+.terminus-keep-lock svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+}
+
+.terminus-keep-lock:hover,
+.terminus-keep-lock:focus-visible {
+  background: var(--background-modifier-hover);
+  color: var(--interactive-accent);
+}
+
+/* A queued comment's row: what was said (its type, then the text) over
+   where (the file and line), so the words get the width. */
+/* Up to two lines of what was said before it's cut; the chip flows with
+   the text as its first word. */
+.terminus-inbox-feedback-line {
+  min-width: 0;
+  line-height: 20px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.terminus-inbox-feedback-line .terminus-inbox-feedback-intent {
+  display: inline-block;
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+
+.terminus-inbox-feedback-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: var(--font-ui-smaller);
+  line-height: 16px;
+}
+
+.terminus-inbox-feedback-place {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-monospace);
+  color: var(--text-faint);
+}
+
+/* A queued comment being edited: inline in its row, not a card in a card.
+   The type's meaning stays in its tooltip here; the row is narrow. */
+.terminus-inbox-queue-item.is-editing {
+  padding: 6px 6px 8px 2px;
+  background-color: var(--background-secondary);
+}
+
+.terminus-inbox-feedback-editor {
+  --terminus-review-accent: var(--interactive-accent);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.terminus-inbox-feedback-editor > .terminus-inbox-feedback-place {
+  font-size: var(--font-ui-smaller);
+  line-height: 20px;
+}
+
+.terminus-inbox-feedback-editor .terminus-review-intent-meaning {
+  display: none;
+}
+
+.terminus-inbox-feedback-editor .terminus-review-intents .terminus-review-intent {
+  height: 26px;
+  gap: 4px;
+  font-size: var(--font-ui-smaller);
+}
+
+.terminus-inbox-feedback-editor .terminus-review-intent .terminus-review-icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+.terminus-inbox-feedback-editor .terminus-review-text {
+  min-height: 52px;
+  font-size: var(--font-ui-small);
+}
+
+.terminus-inbox-feedback-editor .terminus-review-composer-actions {
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+
+.terminus-inbox-feedback-editor .terminus-review-shortcut {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.terminus-inbox-view .terminus-inbox-feedback-editor .terminus-review-composer-actions button {
+  flex: none;
+  height: 26px;
+  padding: 0 12px;
+  border-radius: var(--radius-s);
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-medium);
+}
+
+/* Cancel is the quiet one: text until hovered. Save is the action. */
+.terminus-inbox-view .terminus-inbox-feedback-editor .terminus-review-composer-actions button:not(.mod-cta) {
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+
+.terminus-inbox-view .terminus-inbox-feedback-editor .terminus-review-composer-actions button:not(.mod-cta):hover {
+  background-color: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+/* Being edited, the editor takes the row's text and button columns. */
+.terminus-inbox-queue-item.is-editing .terminus-inbox-queue-body {
+  grid-column: 2 / 3;
+}
+
+.terminus-inbox-feedback-intent {
+  flex: none;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--background-modifier-border);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-medium);
+  line-height: 16px;
+}
+
+.terminus-inbox-feedback-intent.is-keep {
+  background: color-mix(in srgb, var(--interactive-accent) 16%, transparent);
+  color: var(--text-accent);
+}
+
+/* The composer, beside the picked element. */
+.terminus-review-composer {
+  position: absolute;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-2);
+  padding: var(--size-4-3);
+  border-radius: var(--radius-m);
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14), 0 12px 32px rgba(0, 0, 0, 0.16);
+}
+
+.terminus-review-element {
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.terminus-review-composer .terminus-review-element {
+  color: var(--text-muted);
+}
+
+/* The three types: a pill-shaped segmented control. An accent-filled pill
+   marks the chosen one and slides between them. */
+.terminus-review-intents {
+  --terminus-review-thumb: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--background-modifier-hover);
+}
+
+.terminus-review-intent-thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / 3);
+  border-radius: 999px;
+  background: var(--terminus-review-accent);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18), 0 2px 6px color-mix(in srgb, var(--terminus-review-accent) 30%, transparent);
+  transform: translateX(calc(var(--terminus-review-thumb) * 100%));
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.terminus-review-intents .terminus-review-intent {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 var(--size-4-2);
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-medium);
+  transition: color 150ms ease-out;
+}
+
+.terminus-review-intents .terminus-review-intent:hover {
+  background: transparent;
+  color: var(--text-normal);
+}
+
+.terminus-review-intents .terminus-review-intent:focus-visible {
+  outline: 2px solid var(--terminus-review-accent);
+  outline-offset: 1px;
+  box-shadow: none;
+}
+
+.terminus-review-intent .terminus-review-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.terminus-review-intents .terminus-review-intent[aria-checked="true"],
+.terminus-review-intents .terminus-review-intent[aria-checked="true"]:hover {
+  color: var(--text-on-accent);
+}
+
+/* What the chosen type does, in a line, so it's learnt without hovering. */
+.terminus-review-intent-meaning {
+  margin-top: calc(var(--size-4-1) * -1);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.4;
+}
+
+.terminus-review-text {
+  width: 100%;
+  resize: vertical;
+  min-height: 60px;
+  font-size: var(--font-ui-small);
+  line-height: 1.45;
+}
+
+.terminus-review-composer-actions,
+.terminus-review-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--size-4-2);
+}
+
+.terminus-review-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: auto;
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+
+.terminus-review-shortcut kbd {
+  min-width: 18px;
+  padding: 0 4px;
+  border-radius: 3px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  font-family: inherit;
+  font-size: 10px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.terminus-review-shortcut span {
+  margin-left: 3px;
+}
+
+/* The tray beside the page. */
+.terminus-review-tray {
+  display: flex;
+  flex-direction: column;
+  width: clamp(240px, 34%, 320px);
+  flex: none;
+  min-height: 0;
+  border-left: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  font-size: var(--font-ui-small);
+}
+
+.terminus-review-tray-head,
+.terminus-review-tray-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  padding: var(--size-4-2) var(--size-4-3);
+  flex: none;
+}
+
+.terminus-review-tray-head {
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.terminus-review-tray-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  flex: 1;
+  font-weight: var(--font-semibold);
+}
+
+.terminus-review-tray-count {
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--background-modifier-border);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-normal);
+  font-variant-numeric: tabular-nums;
+  line-height: 16px;
+}
+
+.terminus-review-tray-foot {
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.terminus-review-tray-foot .mod-cta {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--size-4-2);
+}
+
+.terminus-review-tray-foot .mod-cta:disabled {
+  opacity: 0.45;
+  cursor: default;
+  box-shadow: none;
+}
+
+.terminus-review-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--size-4-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-2);
+}
+
+.terminus-review-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--size-4-3);
+  padding: var(--size-4-3) var(--size-4-2);
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.terminus-review-empty-title {
+  color: var(--text-normal);
+  font-weight: var(--font-semibold);
+}
+
+.terminus-review-kinds {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.terminus-review-kinds li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--size-4-2);
+}
+
+.terminus-review-kinds strong {
+  color: var(--text-normal);
+  font-weight: var(--font-medium);
+}
+
+/* Beside a wrapping line: centred on the first line, not the paragraph. */
+.terminus-review-kind-icon {
+  height: 1.45em;
+  color: var(--text-faint);
+}
+
+.terminus-review-empty .mod-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-4-2);
+}
+
+/* A comment. */
+.terminus-review-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-1);
+  padding: var(--size-4-2) var(--size-4-3) var(--size-4-3);
+  border-radius: var(--radius-m);
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.terminus-review-card:hover {
+  border-color: var(--background-modifier-border-hover);
+}
+
+.terminus-review-card.is-focused {
+  border-color: var(--terminus-review-accent);
+  box-shadow: 0 0 0 1px var(--terminus-review-accent);
+}
+
+.terminus-review-card[data-status="fixed"],
+.terminus-review-card[data-status="answered"] {
+  border-color: color-mix(in srgb, var(--color-green) 60%, var(--background-modifier-border));
+}
+
+.terminus-review-card.has-drift {
+  border-color: color-mix(in srgb, var(--color-orange) 70%, var(--background-modifier-border));
+}
+
+.terminus-review-card[data-status="resolved"] {
+  opacity: 0.6;
+}
+
+.terminus-review-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  min-height: 24px;
+}
+
+.terminus-review-badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: var(--terminus-review-accent);
+  color: var(--text-on-accent);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 20px;
+  text-align: center;
+}
+
+.terminus-review-card[data-status="sent"] .terminus-review-badge {
+  background: var(--background-modifier-border);
+  color: var(--text-normal);
+}
+
+.terminus-review-card[data-status="fixed"] .terminus-review-badge,
+.terminus-review-card[data-status="answered"] .terminus-review-badge {
+  background: var(--color-green);
+}
+
+.terminus-review-card[data-intent="keep"] .terminus-review-badge {
+  background: var(--background-modifier-border);
+  color: var(--text-muted);
+}
+
+.terminus-review-card.has-drift .terminus-review-badge {
+  background: var(--color-orange);
+  color: var(--text-on-accent);
+}
+
+.terminus-review-card-intent {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.terminus-review-card-intent .terminus-review-icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Status as a small dot and a word, pushed to the right. */
+.terminus-review-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  white-space: nowrap;
+}
+
+.terminus-review-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+
+.terminus-review-card[data-status="open"] .terminus-review-status::before {
+  background: var(--terminus-review-accent);
+}
+
+.terminus-review-card[data-status="fixed"] .terminus-review-status,
+.terminus-review-card[data-status="answered"] .terminus-review-status {
+  color: var(--color-green);
+  font-weight: var(--font-semibold);
+}
+
+.terminus-review-card[data-status="fixed"] .terminus-review-status::before,
+.terminus-review-card[data-status="answered"] .terminus-review-status::before {
+  background: var(--color-green);
+}
+
+.terminus-review-card.has-drift .terminus-review-status {
+  color: var(--color-orange);
+  font-weight: var(--font-semibold);
+}
+
+.terminus-review-card.has-drift .terminus-review-status::before {
+  background: var(--color-orange);
+}
+
+/* Show-on-page and Delete: one group, same box and glyph size, so they
+   sit evenly after the status rather than each bringing its own padding. */
+.terminus-review-card-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: -4px;
+}
+
+.terminus-review-card-tools .clickable-icon {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  justify-content: center;
+}
+
+.terminus-review-card-tools .clickable-icon svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 1.75px;
+}
+
+/* Show-on-page: always there, faint until pointed at. */
+.terminus-review-card .terminus-review-locate {
+  color: var(--text-faint);
+}
+
+.terminus-review-card .terminus-review-locate:hover,
+.terminus-review-card .terminus-review-locate:focus-visible {
+  color: var(--text-normal);
+}
+
+/* Delete, on an unsent comment: always there, so it can be found. */
+.terminus-review-card .terminus-review-delete {
+  color: var(--text-faint);
+}
+
+.terminus-review-card .terminus-review-delete:hover,
+.terminus-review-card .terminus-review-delete:focus-visible {
+  color: var(--text-error);
+}
+
+.terminus-review-comment {
+  color: var(--text-normal);
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Where a comment is when it isn't plainly on screen: another slide or
+   screen, a closed dialog, or lost (in the warning colour). */
+.terminus-review-where {
+  display: none;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.terminus-review-card.is-away .terminus-review-where {
+  display: block;
+}
+
+.terminus-review-card.is-lost .terminus-review-where {
+  color: var(--text-warning);
+}
+
+.terminus-review-retrace {
+  display: none;
+  align-self: flex-start;
+  font-size: var(--font-ui-smaller);
+}
+
+.terminus-review-card.can-retrace .terminus-review-retrace {
+  display: inline-flex;
+}
+
+/* A pin drawn where it was dropped because its element is gone. */
+.terminus-review-layer .terminus-review-pin.is-lost {
+  opacity: 0.6;
+  border-style: dashed;
+}
+
+/* Replies: set in from the comment on a tinted ground, each with who said it. */
+.terminus-review-thread {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-1);
+  margin-top: var(--size-4-1);
+}
+
+.terminus-review-entry {
+  padding: var(--size-4-1) var(--size-4-2);
+  border-radius: var(--radius-s);
+  background: var(--background-secondary);
+}
+
+.terminus-review-entry.is-agent {
+  background: color-mix(in srgb, var(--terminus-agent-accent) 9%, var(--background-secondary));
+}
+
+.terminus-review-card[data-status="fixed"] .terminus-review-entry.is-agent:last-child,
+.terminus-review-card[data-status="answered"] .terminus-review-entry.is-agent:last-child {
+  background: color-mix(in srgb, var(--color-green) 10%, var(--background-secondary));
+}
+
+.terminus-review-who {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-semibold);
+}
+
+.terminus-review-who-icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+.terminus-review-entry-text {
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.terminus-review-card-actions {
+  margin-top: var(--size-4-1);
+}
+
+.terminus-review-card-actions button {
+  height: 26px;
+  padding: 0 var(--size-4-3);
+  font-size: var(--font-ui-smaller);
+}
+
+.terminus-review-waiting {
+  margin-right: auto;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+/* A kept element changed. */
+.terminus-review-drift {
+  margin-top: var(--size-4-1);
+  padding: var(--size-4-1) var(--size-4-2);
+  border-radius: var(--radius-s);
+  background: color-mix(in srgb, var(--color-orange) 12%, var(--background-primary));
+  font-size: var(--font-ui-smaller);
+}
+
+.terminus-review-drift-title {
+  font-weight: var(--font-semibold);
+  color: var(--text-normal);
+}
+
+.terminus-review-drift ul {
+  margin: 2px 0 0;
+  padding-left: var(--size-4-4);
+  overflow-wrap: anywhere;
+  color: var(--text-muted);
+}
+
+.terminus-review-edit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-2);
+  margin-top: var(--size-4-1);
+}
+
+.terminus-review-elsewhere {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--size-4-2) var(--size-4-3);
+  border-top: 1px solid var(--background-modifier-border);
+  font-size: var(--font-ui-smaller);
+  flex: none;
+}
+
+/* Notes whose page was deleted or moved: no pin, so set apart and muted. */
+.terminus-review-orphans {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-2);
+}
+
+.terminus-review-orphans-title {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-semibold);
+  padding-top: var(--size-4-2);
+}
+
+.terminus-review-card.is-orphaned {
+  border-style: dashed;
+}
+
+.terminus-review-card.is-orphaned .terminus-review-comment {
+  color: var(--text-muted);
+}
+
+/* Why the page is gone, and for a moved file where it went: always shown. */
+.terminus-review-card.is-orphaned .terminus-review-where {
+  display: block;
+}
+
+.terminus-agent-browser-page {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: white;
+}
+
+.terminus-agent-browser-edge,
+.terminus-agent-browser-ripples {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.terminus-agent-browser-edge {
+  box-shadow: inset 0 0 0 2px var(--terminus-agent-accent);
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+}
+
+.is-agent-acting .terminus-agent-browser-edge {
+  opacity: 1;
+}
+
+/* While a session edits the page (AgentBrowserView.agentEditing), a scan
+   line in its colour sweeps down it, like a flatbed scanner's lamp, with a
+   short tail of light behind. Over the page, never in its way; it stops
+   where it is and fades once the edits do, and pauses while hidden. */
+.terminus-agent-browser-scan {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 600ms ease-out, visibility 0s linear 600ms;
+}
+
+.is-agent-scanning:not(.hides-companion) .terminus-agent-browser-scan {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 250ms ease-out, visibility 0s;
+}
+
+/* The line rides this layer's bottom edge: -100% puts it at the top of the
+   page, 0 at the bottom. */
+.terminus-agent-browser-scan-sweep {
+  position: absolute;
+  inset: 0;
+  transform: translateY(-100%);
+  background: linear-gradient(
+    to bottom,
+    transparent 72%,
+    color-mix(in srgb, var(--terminus-agent-accent) 7%, transparent) 92%,
+    color-mix(in srgb, var(--terminus-agent-accent) 22%, transparent) 99.4%,
+    transparent 100%
+  );
+  animation: terminus-agent-scan 2600ms cubic-bezier(0.45, 0, 0.25, 1) infinite paused;
+}
+
+.terminus-agent-browser-scan-sweep::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--terminus-agent-accent);
+  box-shadow:
+    0 0 10px 1px var(--terminus-agent-accent),
+    0 0 34px 6px color-mix(in srgb, var(--terminus-agent-accent) 45%, transparent);
+}
+
+.is-agent-scanning:not(.hides-companion) .terminus-agent-browser-scan-sweep {
+  animation-play-state: running;
+}
+
+@keyframes terminus-agent-scan {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+.terminus-agent-browser-ripple {
+  position: absolute;
+  left: var(--terminus-cursor-x);
+  top: var(--terminus-cursor-y);
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border: 2px solid var(--terminus-agent-accent);
+  border-radius: 50%;
+  animation: terminus-agent-ripple 800ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes terminus-agent-ripple {
+  from { transform: scale(0.6); opacity: 1; }
+  to { transform: scale(3.4); opacity: 0; }
+}
+
+
+/* The agent's cursor (browser/agentCursor.ts), in pixel art: a pointer whose
+   tip sits on the point it acted at, a companion in the agent's colour that
+   never stands still, and a speech bubble. Nothing here takes pointer events. */
+.terminus-agent-cursor {
+  --terminus-px: 2.5px;
+  --terminus-pixel-ink: #1b1b1f;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  pointer-events: none;
+  color: var(--terminus-agent-accent);
+  transform: translate(var(--terminus-cursor-x, 0px), var(--terminus-cursor-y, 0px));
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1), opacity 400ms ease-out;
+}
+
+.terminus-agent-cursor svg {
+  display: block;
+  overflow: visible;
+  image-rendering: pixelated;
+}
+
+.terminus-agent-cursor .px-o,
+.terminus-agent-cursor .px-e {
+  fill: var(--terminus-pixel-ink);
+}
+
+/* Body tints, all from the agent's colour: deep, body, highlight */
+.terminus-agent-cursor .px-d {
+  fill: color-mix(in srgb, currentColor 92%, white);
+}
+
+.terminus-agent-cursor .px-l {
+  fill: color-mix(in srgb, currentColor 58%, white);
+}
+
+.terminus-agent-cursor .px-w {
+  fill: color-mix(in srgb, currentColor 18%, white);
+}
+
+/* Effect colours: fixed, since they sit on the page, not on Obsidian */
+.terminus-agent-cursor .px-p { fill: #ff6f9c; opacity: 0.75; }
+.terminus-agent-cursor .px-r { fill: #e5484d; }
+.terminus-agent-cursor .px-y { fill: #f5c400; }
+.terminus-agent-cursor .px-t { fill: #4aa3ff; }
+.terminus-agent-cursor .px-g { fill: #3ccf6e; }
+.terminus-agent-cursor .px-a { fill: #a8a8b3; }
+
+/* The pointer: 8 x 8 pixels, its tip at the top-left corner */
+.terminus-agent-cursor-arrow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(8 * var(--terminus-px));
+  height: calc(8 * var(--terminus-px));
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.18));
+}
+
+/* The companion: 16 x 17 pixels, drawn in a 26 x 24 area (5 pixels to
+   its left, 7 above) that leaves room for its effects. */
+.terminus-agent-cursor-buddy {
+  position: absolute;
+  left: calc(14px - 5 * var(--terminus-px));
+  top: calc(16px - 7 * var(--terminus-px));
+  width: calc(26 * var(--terminus-px));
+  height: calc(24 * var(--terminus-px));
+  transition: left 300ms ease-out;
+}
+
+.terminus-agent-cursor-buddy svg {
+  width: 100%;
+  height: 100%;
+}
+
+.terminus-agent-cursor .buddy-sprite {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: terminus-pixel-bob 800ms steps(1, end) infinite;
+}
+
+.terminus-agent-cursor.is-facing-left .buddy-sprite {
+  scale: -1 1;
+}
+
+/* Two-frame walk: the second frame of legs and arms shows half the time */
+.terminus-agent-cursor .buddy-frame-1 {
+  animation: terminus-pixel-frame 800ms steps(1, end) infinite;
+}
+
+.terminus-agent-cursor .buddy-frame-0 {
+  animation: terminus-pixel-frame-alt 800ms steps(1, end) infinite;
+}
+
+/* Faces: the plain one unless an expression or the resting state picks another */
+.terminus-agent-cursor .buddy-face,
+.terminus-agent-cursor .buddy-fx {
+  display: none;
+}
+
+.terminus-agent-cursor .buddy-face-plain {
+  display: inline;
+}
+
+.terminus-agent-cursor:is(.is-resting, .is-expr-hello, .is-expr-love, .is-expr-wow, .is-expr-cool, .is-expr-alarm, .is-expr-cross, .is-expr-sad) .buddy-face-plain {
+  display: none;
+}
+
+.terminus-agent-cursor.is-resting .buddy-face-sleepy,
+.terminus-agent-cursor:is(.is-expr-hello, .is-expr-love) .buddy-face-happy,
+.terminus-agent-cursor:is(.is-expr-wow, .is-expr-alarm) .buddy-face-wow,
+.terminus-agent-cursor.is-expr-cool .buddy-face-cool,
+.terminus-agent-cursor.is-expr-cross .buddy-face-cross,
+.terminus-agent-cursor.is-expr-sad .buddy-face-sad {
+  display: inline;
+}
+
+/* An expression wins over the resting face */
+.terminus-agent-cursor.is-resting:is(.is-expr-hello, .is-expr-love, .is-expr-wow, .is-expr-cool, .is-expr-alarm, .is-expr-cross, .is-expr-sad) .buddy-face-sleepy {
+  display: none;
+}
+
+.terminus-agent-cursor.is-resting .buddy-fx-zzz,
+.terminus-agent-cursor.is-expr-hello .buddy-fx-hello,
+.terminus-agent-cursor.is-expr-love .buddy-fx-love,
+.terminus-agent-cursor.is-expr-wow .buddy-fx-wow,
+.terminus-agent-cursor.is-expr-alarm .buddy-fx-alarm,
+.terminus-agent-cursor.is-expr-cross .buddy-fx-cross,
+.terminus-agent-cursor.is-expr-sad .buddy-fx-sad {
+  display: inline;
+}
+
+/* Hello, love and wow: cheering, both arms up and down */
+.terminus-agent-cursor .buddy-arms-up {
+  display: none;
+}
+
+.terminus-agent-cursor:is(.is-expr-hello, .is-expr-love, .is-expr-wow) .buddy-arms.buddy-frame-1 {
+  display: none;
+}
+
+.terminus-agent-cursor:is(.is-expr-hello, .is-expr-love, .is-expr-wow) .buddy-arms-up {
+  display: inline;
+  animation: terminus-pixel-frame 300ms steps(1, end) infinite;
+}
+
+.terminus-agent-cursor:is(.is-expr-hello, .is-expr-love, .is-expr-wow) .buddy-arms.buddy-frame-0 {
+  animation: terminus-pixel-frame-alt 300ms steps(1, end) infinite;
+}
+
+/* Alarm: a jolt */
+.terminus-agent-cursor.is-expr-alarm .buddy-sprite {
+  animation: terminus-pixel-jolt 300ms steps(2, end) 3;
+}
+
+.terminus-agent-cursor .buddy-fx {
+  transform-box: fill-box;
+}
+
+.terminus-agent-cursor .buddy-fx-hello,
+.terminus-agent-cursor .buddy-fx-alarm,
+.terminus-agent-cursor .buddy-fx-love {
+  animation: terminus-pixel-blink-fx 500ms steps(1, end) infinite;
+}
+
+.terminus-agent-cursor .buddy-fx-love {
+  animation: terminus-pixel-float 900ms steps(3, end) infinite;
+}
+
+.terminus-agent-cursor .buddy-fx-wow [class^="buddy-fx-part-"]:nth-child(odd) {
+  animation: terminus-pixel-blink-fx 400ms steps(1, end) infinite;
+}
+
+.terminus-agent-cursor .buddy-fx-wow [class^="buddy-fx-part-"]:nth-child(even) {
+  animation: terminus-pixel-blink-fx 400ms steps(1, end) infinite reverse;
+}
+
+.terminus-agent-cursor .buddy-fx-sad,
+.terminus-agent-cursor .buddy-fx-cross .buddy-fx-part-1 {
+  animation: terminus-pixel-drip 700ms steps(3, end) infinite;
+}
+
+.terminus-agent-cursor .buddy-fx-cross .buddy-fx-part-1 {
+  animation-name: terminus-pixel-float;
+}
+
+.terminus-agent-cursor .buddy-fx-zzz {
+  animation: terminus-pixel-zzz 1800ms steps(3, end) infinite;
+}
+
+/* Travelling: a quick march */
+.terminus-agent-cursor.is-moving .buddy-sprite {
+  animation-duration: 240ms;
+}
+
+.terminus-agent-cursor.is-moving .buddy-frame-0,
+.terminus-agent-cursor.is-moving .buddy-frame-1 {
+  animation-duration: 240ms;
+}
+
+/* Typing: arms tapping, feet planted */
+.terminus-agent-cursor.is-typing .buddy-arms.buddy-frame-0,
+.terminus-agent-cursor.is-typing .buddy-arms.buddy-frame-1 {
+  animation-duration: 180ms;
+}
+
+.terminus-agent-cursor.is-typing .buddy-legs.buddy-frame-1 {
+  animation: none;
+  opacity: 0;
+}
+
+.terminus-agent-cursor.is-typing .buddy-legs.buddy-frame-0 {
+  animation: none;
+  opacity: 1;
+}
+
+/* Reading: looks one way, then the other */
+.terminus-agent-cursor.is-reading .buddy-sprite {
+  animation: terminus-pixel-look 900ms steps(1, end) infinite;
+}
+
+/* Clicking: a hop */
+.terminus-agent-cursor.is-clicking .buddy-sprite {
+  animation: terminus-pixel-hop 520ms steps(4, end);
+}
+
+/* Resting: faded, slow, dozing */
+.terminus-agent-cursor.is-resting {
+  opacity: 0.55;
+}
+
+.terminus-agent-cursor.is-resting .buddy-sprite,
+.terminus-agent-cursor.is-resting .buddy-frame-0,
+.terminus-agent-cursor.is-resting .buddy-frame-1 {
+  animation-duration: 1800ms;
+}
+
+.terminus-agent-cursor.is-resting .terminus-agent-cursor-bubble {
+  display: none;
+}
+
+/* Hovering: awake between actions while its session works in the terminal.
+   It floats in a small loop and paddles slowly, eyes open; the bubble goes
+   until the next action says something new. */
+.terminus-agent-cursor.is-hovering .buddy-sprite {
+  animation: terminus-pixel-hover 2400ms steps(1, end) infinite;
+}
+
+.terminus-agent-cursor.is-hovering .buddy-frame-0,
+.terminus-agent-cursor.is-hovering .buddy-frame-1 {
+  animation-duration: 1200ms;
+}
+
+.terminus-agent-cursor.is-hovering .terminus-agent-cursor-bubble {
+  display: none;
+}
+
+/* The speech bubble: themed, rounded, the corner nearest the companion tucked in */
+.terminus-agent-cursor-bubble {
+  position: absolute;
+  left: 60px;
+  top: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  /* Sized by its text: inside the zero-size cursor it would otherwise shrink to nothing. */
+  width: max-content;
+  max-width: min(320px, var(--terminus-bubble-room, 320px));
+  padding: 6px 11px 7px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 12px 12px 12px 4px;
+  background: var(--background-primary);
+  color: var(--text-normal);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 8px 22px -10px rgba(0, 0, 0, 0.4);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.terminus-agent-cursor-bubble.is-new {
+  animation: terminus-agent-bubble 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.terminus-agent-cursor-name {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.terminus-agent-cursor-name::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--terminus-agent-accent);
+}
+
+.terminus-agent-cursor-line {
+  display: flex;
+  gap: 5px;
+  min-width: 0;
+  font-size: var(--font-ui-small);
+}
+
+.terminus-agent-cursor-doing {
+  color: var(--text-muted);
+  flex: none;
+}
+
+.terminus-agent-cursor-target {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+
+/* Near the right edge, the companion and bubble go to the pointer's left */
+.terminus-agent-cursor.is-flipped .terminus-agent-cursor-buddy {
+  left: -44px;
+}
+
+.terminus-agent-cursor.is-flipped .terminus-agent-cursor-bubble {
+  left: auto;
+  right: 50px;
+  border-radius: 12px 12px 4px 12px;
+}
+
+@keyframes terminus-pixel-frame {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+@keyframes terminus-pixel-frame-alt {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes terminus-pixel-blink-fx {
+  0% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@keyframes terminus-pixel-float {
+  0% { translate: 0 0; }
+  33% { translate: 0 -1px; }
+  66% { translate: 0 -2px; }
+  100% { translate: 0 0; }
+}
+
+@keyframes terminus-pixel-drip {
+  0% { translate: 0 0; opacity: 1; }
+  66% { translate: 0 2px; opacity: 1; }
+  100% { translate: 0 3px; opacity: 0; }
+}
+
+@keyframes terminus-pixel-jolt {
+  0% { translate: calc(-1 * var(--terminus-px)) 0; }
+  50% { translate: var(--terminus-px) 0; }
+}
+
+@keyframes terminus-pixel-bob {
+  0% { translate: 0 0; }
+  50% { translate: 0 var(--terminus-px); }
+}
+
+@keyframes terminus-pixel-hover {
+  0% { translate: 0 0; }
+  12.5% { translate: var(--terminus-px) calc(-1 * var(--terminus-px)); }
+  25% { translate: var(--terminus-px) calc(-2 * var(--terminus-px)); }
+  37.5% { translate: 0 calc(-3 * var(--terminus-px)); }
+  50% { translate: calc(-1 * var(--terminus-px)) calc(-3 * var(--terminus-px)); }
+  62.5% { translate: calc(-1 * var(--terminus-px)) calc(-2 * var(--terminus-px)); }
+  75% { translate: 0 calc(-1 * var(--terminus-px)); }
+  87.5% { translate: 0 0; }
+}
+
+@keyframes terminus-pixel-look {
+  0% { scale: 1 1; }
+  50% { scale: -1 1; }
+}
+
+@keyframes terminus-pixel-hop {
+  0% { translate: 0 0; }
+  25% { translate: 0 calc(-3 * var(--terminus-px)); }
+  50% { translate: 0 calc(-4 * var(--terminus-px)); }
+  75% { translate: 0 calc(-2 * var(--terminus-px)); }
+  100% { translate: 0 0; }
+}
+
+@keyframes terminus-pixel-zzz {
+  0% { opacity: 1; translate: 0 0; }
+  33% { opacity: 1; translate: 1px -3px; }
+  66% { opacity: 0.6; translate: 2px -6px; }
+  100% { opacity: 0; translate: 2px -6px; }
+}
+
+@keyframes terminus-agent-bubble {
+  from { opacity: 0.4; transform: translateY(3px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminus-review-layer .terminus-review-pin,
+  .terminus-review-layer .terminus-review-pin.is-ghost,
+  .terminus-review-intent-thumb,
+  .terminus-review-outline,
+  .terminus-review-card,
+  .terminus-review-card .terminus-review-locate {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .terminus-agent-cursor,
+  .terminus-agent-cursor-buddy,
+  .terminus-agent-browser-edge {
+    transition: none;
+  }
+
+  .terminus-agent-cursor .buddy-sprite,
+  .terminus-agent-cursor .buddy-frame-0,
+  .terminus-agent-cursor .buddy-frame-1,
+  .terminus-agent-cursor.is-moving .buddy-sprite,
+  .terminus-agent-cursor.is-moving .buddy-frame-0,
+  .terminus-agent-cursor.is-moving .buddy-frame-1,
+  .terminus-agent-cursor.is-reading .buddy-sprite,
+  .terminus-agent-cursor.is-clicking .buddy-sprite,
+  .terminus-agent-cursor.is-resting .buddy-sprite,
+  .terminus-agent-cursor.is-resting .buddy-frame-0,
+  .terminus-agent-cursor.is-resting .buddy-frame-1,
+  .terminus-agent-cursor.is-hovering .buddy-sprite,
+  .terminus-agent-cursor.is-hovering .buddy-frame-0,
+  .terminus-agent-cursor.is-hovering .buddy-frame-1,
+  .terminus-agent-cursor .buddy-fx-zzz,
+  .terminus-agent-cursor .buddy-fx-hello,
+  .terminus-agent-cursor .buddy-fx-alarm,
+  .terminus-agent-cursor .buddy-fx-love,
+  .terminus-agent-cursor .buddy-fx-sad,
+  .terminus-agent-cursor .buddy-fx-cross .buddy-fx-part-1,
+  .terminus-agent-cursor .buddy-fx-wow [class^="buddy-fx-part-"]:nth-child(odd),
+  .terminus-agent-cursor .buddy-fx-wow [class^="buddy-fx-part-"]:nth-child(even),
+  .terminus-agent-cursor.is-expr-alarm .buddy-sprite,
+  .terminus-agent-cursor:is(.is-expr-hello, .is-expr-love, .is-expr-wow) .buddy-arms.buddy-frame-0,
+  .terminus-agent-cursor:is(.is-expr-hello, .is-expr-love, .is-expr-wow) .buddy-arms-up,
+  .terminus-agent-cursor.is-typing .buddy-arms.buddy-frame-0,
+  .terminus-agent-cursor.is-typing .buddy-arms.buddy-frame-1,
+  .terminus-agent-cursor-bubble.is-new,
+  .terminus-agent-browser-ripple {
+    animation: none;
+  }
+
+  /* No travelling light: a still wash of the agent's colour at the top. */
+  .terminus-agent-browser-scan-sweep {
+    animation: none;
+    transform: none;
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--terminus-agent-accent) 10%, transparent), transparent 35%);
+  }
+
+  .terminus-agent-browser-scan-sweep::after {
+    display: none;
+  }
+
+  .terminus-agent-cursor .buddy-frame-1,
+  .terminus-agent-browser-ripple {
+    opacity: 0;
+  }
+}
+
+/* ---- A Terminus group's notes ---- */
+
+/* The card's notes list, under its terminals. */
+.terminus-sidebar-notes {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.terminus-sidebar-notes-heading.is-foldable {
+  cursor: var(--cursor);
+}
+
+.terminus-sidebar-notes-heading.is-foldable:hover {
+  color: var(--text-normal);
+}
+
+.terminus-sidebar-fold-icon {
+  display: inline-flex;
+  align-self: center;
+  margin-inline-start: -4px;
+}
+
+.terminus-sidebar-fold-icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+.terminus-sidebar-notes-count {
+  font-weight: 400;
+  color: var(--text-faint);
+}
+
+/* Reads Terminus refused under an ignored entry: a quiet number. */
+.terminus-sidebar-refused {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  font-size: 10px;
+  color: var(--text-faint);
+}
+
+.terminus-sidebar-refused-icon {
+  display: inline-flex;
+}
+
+.terminus-sidebar-refused-icon svg {
+  width: 11px;
+  height: 11px;
+}
+
+.terminus-sidebar-notes-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 2px 8px;
+  font-size: var(--font-ui-smaller);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.terminus-sidebar-notes-gloss {
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-faint);
+}
+
+.terminus-sidebar-notes-empty {
+  padding: 2px 8px 4px;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+}
+
+.terminus-sidebar-note-row.is-main .terminus-sidebar-tab-icon {
+  color: var(--color-yellow);
+}
+
+/* A note whose tab is closed: still in the group, so still listed. */
+.terminus-sidebar-note-row.is-closed .terminus-sidebar-terminal-name {
+  color: var(--text-muted);
+}
+
+.terminus-sidebar-note-row.is-removing .terminus-sidebar-terminal-name {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.terminus-sidebar-note-tag {
+  flex: none;
+  padding: 0 4px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  font-size: 10px;
+  line-height: 15px;
+  color: var(--text-faint);
+}
+
+.terminus-sidebar-note-tag.is-adding {
+  border-color: rgba(var(--color-green-rgb), 0.6);
+  color: var(--color-green);
+}
+
+.terminus-sidebar-note-tag.is-removing {
+  border-color: rgba(var(--color-red-rgb), 0.6);
+  color: var(--color-red);
+}
+
+/* "Claude also opened": quieter than the notes, which are the work. */
+.terminus-sidebar-opened {
+  border-top-style: dashed;
+}
+
+.terminus-sidebar-opened-row .terminus-sidebar-terminal-name {
+  color: var(--text-muted);
+}
+
+/* Ignored: quieter still, at the foot of the card. */
+.terminus-sidebar-ignored {
+  border-top-style: dashed;
+}
+
+.terminus-sidebar-ignored-row .terminus-sidebar-terminal-name,
+.terminus-sidebar-ignored-row .terminus-sidebar-tab-icon {
+  color: var(--text-faint);
+}
+
+.terminus-sidebar-ignored-row.is-removing .terminus-sidebar-terminal-name {
+  text-decoration: line-through;
+}
+
+.terminus-sidebar-note-tag.is-edited {
+  border-color: rgba(var(--color-orange-rgb), 0.5);
+  color: var(--color-orange);
+}
+
+.terminus-sidebar-opened-more {
+  padding: 2px 8px 2px 30px;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+  cursor: var(--cursor);
+}
+
+.terminus-sidebar-opened-more:hover {
+  color: var(--text-muted);
+}
+
+.terminus-sidebar-notes-pending {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px 2px;
+  font-size: var(--font-ui-smaller);
+  color: var(--color-orange);
+}
+
+/* Notes dragged over a card: the whole card is the target. */
+.terminus-sidebar-group-card.is-note-drop-target {
+  box-shadow: 0 0 0 2px var(--interactive-accent);
+}
+
+/* The file explorer: a dot in the group's colour after each of a group's
+   files and folders; further groups' dots sit to its left (ExplorerNoteDots). */
+.nav-file-title.terminus-group-note::after,
+.nav-folder-title.terminus-group-note::after {
+  content: "";
+  flex: none;
+  align-self: center;
+  width: 6px;
+  height: 6px;
+  margin-inline-start: auto;
+  margin-inline-end: 2px;
+  padding-inline-start: 0;
+  border-radius: 50%;
+  background-color: var(--terminus-note-dot);
+  box-shadow: var(--terminus-note-dots-more, none);
+}
+
+/* A file a Claude session in the selected group read or edited that isn't
+   one of its notes: a hollow ring in the group's colour, against a note's
+   filled dot. Drawn last in the row, after any dots. */
+.nav-file-title.terminus-claude-opened::before {
+  content: "";
+  order: 1;
+  flex: none;
+  align-self: center;
+  box-sizing: border-box;
+  width: 7px;
+  height: 7px;
+  margin-inline-start: auto;
+  margin-inline-end: 2px;
+  border: 1.5px solid var(--terminus-opened-ring);
+  border-radius: 50%;
+}
+
+.nav-file-title.terminus-claude-opened.terminus-group-note::before {
+  margin-inline-start: 5px;
 }
 
 /**

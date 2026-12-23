@@ -1,5 +1,17 @@
 {
   "experience": "multi-agent",
+  "notifications": {
+    "delivery": "in-app",
+    "needsInput": true,
+    "finished": true,
+    "sound": false
+  },
+  "agentControl": {
+    "enabled": false,
+    "maxOpenedTerminals": 4,
+    "browser": false,
+    "proactiveDelegation": false
+  },
   "classic": {
     "autoRevealPendingChanges": true,
     "autoRevealDelayMs": 800
@@ -9,6 +21,7 @@
     "autoRevealDelayMs": 800,
     "trackSubagents": true,
     "resumeSessions": true,
+    "tellClaudeGroupNotes": true,
     "sendBehavior": "steer",
     "showEstimatedCost": true,
     "showGitBranch": true,
@@ -29,12 +42,18 @@
   "cursorBlink": true,
   "scrollbackLines": 1000,
   "autoThemeTerminal": true,
+  "showBrowserCompanion": true,
+  "openLocalLinksInBrowser": true,
   "startupCommand": "opencode",
   "ribbonIcon": "square-terminal",
   "wikiLinkInsertFormat": "wikilink",
   "hasSeenWelcome": true,
   "hasSeenMultiAgentInvite": false,
   "hasSeenMultiAgentDefault": true,
+  "hasSeenAgentFeaturesNews": true,
+  "hasSeenBrowserNews": true,
+  "hasSeenReviewNews": true,
+  "hasSeenGroupNotesNews": true,
   "groups": {
     "groups": [],
     "activeGroupId": null,
