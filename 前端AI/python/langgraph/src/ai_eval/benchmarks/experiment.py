@@ -7,7 +7,7 @@ from langgraph_sdk import get_client as get_agent_client
 
 from ai_eval.config.benchmark_settings import benchmark_settings
 from .dataset import get_items
-from .evaluators import content_eval, emotional_eval
+from .evaluators import content_eval, emotional_eval, weighted_average_evaluator
 
 
 langfuse = get_client()
@@ -60,6 +60,7 @@ async def run_experiment(name: str, dataset_name: str, description: str | None =
         data=items,
         task=experiment_task,  # type: ignore
         evaluators=evaluators,
+        composite_evaluator=weighted_average_evaluator
     )
 
 
