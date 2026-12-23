@@ -7,6 +7,7 @@ from langgraph_sdk import get_client as get_agent_client
 
 from ai_eval.config.benchmark_settings import benchmark_settings
 from .dataset import get_items
+from .evaluators import content_eval, emotional_eval
 
 
 langfuse = get_client()
@@ -44,11 +45,12 @@ async def experiment_task(*, item: DatasetItem, **kwargs):
     return final_state["messages"][-1]["content"]
 
 
-def run_experiment(name: str, dataset_name: str, description: str | None = ""):
+async def run_experiment(name: str, dataset_name: str, description: str | None = ""):
     items = get_items(dataset_name)
+    evaluators = [await content_eval(), await emotional_eval()]
 
     # 运行实验
-    langfuse.run_experiment(
+    return langfuse.run_experiment(
         # 给实验取个名字
         name=name,
         # 如果不配置，则使用name+当前时间自动生成
@@ -57,8 +59,11 @@ def run_experiment(name: str, dataset_name: str, description: str | None = ""):
         # 此次实验针对哪些数据项
         data=items,
         task=experiment_task,  # type: ignore
+        evaluators=evaluators,
     )
 
 
 if __name__ == "__main__":
-    run_experiment("主agent回归实验", "评估测试")
+    import asyncio
+
+    asyncio.run(run_experiment("主agent回归实验", "评估测试"))
