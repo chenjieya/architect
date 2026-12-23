@@ -19,6 +19,7 @@ dependencies = [
     "langgraph-cli[inmem]==0.4.31",
     "langgraph-sdk==0.4.2",
     "pydantic-settings==2.14.1",
+    "python-dotenv>=1.2.4",
     "tavily-python==0.7.26",
 ]
 
