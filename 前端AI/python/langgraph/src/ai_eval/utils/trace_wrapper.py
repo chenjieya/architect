@@ -3,6 +3,7 @@ from typing import Any
 
 from langfuse import propagate_attributes
 from langfuse.langchain import CallbackHandler
+from langfuse.types import TraceContext
 from langchain_core.runnables import RunnableConfig
 from langgraph_sdk.runtime import ServerRuntime
 
@@ -15,11 +16,13 @@ def trace_wrapper(agent_factory):
         trace_id = metadata.get("trace_id")
         parent_span_id = metadata.get("parent_span_id")
 
-        trace_context = None
-        if trace_id:
-            trace_context = {"trace_id": trace_id}
-            if parent_span_id:
-                trace_context["parent_span_id"] = parent_span_id
+        trace_context: TraceContext | None = None
+        if isinstance(trace_id, str):
+            trace_context = (
+                {"trace_id": trace_id, "parent_span_id": parent_span_id}
+                if isinstance(parent_span_id, str)
+                else {"trace_id": trace_id}
+            )
 
         with propagate_attributes(environment=env):
             trace_handler = CallbackHandler(trace_context=trace_context)
