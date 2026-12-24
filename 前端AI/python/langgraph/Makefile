@@ -6,4 +6,4 @@ debug:
 
 dev:
 	# langgraph dev --port 2025
-	uv run langgraph dev --host 0.0.0.0 --port 80
+	uv run langgraph dev --allow-blocking --host 0.0.0.0 --port 80

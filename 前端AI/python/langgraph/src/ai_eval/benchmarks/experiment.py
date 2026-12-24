@@ -45,9 +45,9 @@ async def experiment_task(*, item: DatasetItem, **kwargs):
     return final_state["messages"][-1]["content"]
 
 
-async def run_experiment(name: str, dataset_name: str, description: str | None = ""):
+def run_experiment(name: str, dataset_name: str, description: str | None = ""):
     items = get_items(dataset_name)
-    evaluators = [await content_eval(), await emotional_eval()]
+    evaluators = [content_eval, emotional_eval]
 
     # 运行实验
     return langfuse.run_experiment(
@@ -65,6 +65,4 @@ async def run_experiment(name: str, dataset_name: str, description: str | None =
 
 
 if __name__ == "__main__":
-    import asyncio
-
-    asyncio.run(run_experiment("主agent回归实验", "评估测试"))
+    run_experiment("主agent回归实验", "评估测试")
